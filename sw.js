@@ -1,11 +1,11 @@
 
-const CACHE_NAME = "circuit-analysis-v2";
+const CACHE_NAME = "Circuit-analysis-v2";
 
 const FILES = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./assets/circuit.pdf"
+  "./assets/Circuit.pdf"
 ];
 
 self.addEventListener("install", event => {
