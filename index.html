@@ -67,7 +67,7 @@ border:1px solid #ccc;border-radius:8px;font-size:15px}
 <h2>Book Reader</h2>
 <p class="small">Chapter တစ်ခုကို ရွေးချယ်ပါ။</p>
 <iframe id="pdf" title="Circuit Analysis PDF"
-src="assets/circuit-analysis-I.pdf#page=1"></iframe>
+src="assets/circuit.pdf#page=1"></iframe>
 </div>
 
 <div class="chapter">
@@ -87,7 +87,7 @@ notes.value = localStorage.getItem("ec_notes") || "";
 
 function openBook(page){
  document.getElementById("pdf").src =
- "assets/circuit-analysis-I.pdf#page=" + page;
+ "assets/circuit.pdf#page=" + page;
  document.getElementById("reader").scrollIntoView();
 }
 
