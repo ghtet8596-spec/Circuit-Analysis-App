@@ -28,6 +28,7 @@ textarea{width:100%;min-height:110px;padding:12px;
 border:1px solid #ccc;border-radius:8px;font-size:15px}
 .small{color:#777;font-size:13px}
 </style>
+ <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 <header>
@@ -93,6 +94,11 @@ function openBook(page){
 function saveNotes(){
  localStorage.setItem("ec_notes", notes.value);
  statusText.textContent = "Notes saved successfully.";
+}
+ if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
 }
 </script>
 </body>
