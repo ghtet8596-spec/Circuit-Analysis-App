@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>EC Circuit Analysis I</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f7;color:#222;
+font-family:Arial,sans-serif;line-height:1.7}
+header{background:white;padding:20px;
+border-bottom:1px solid #ddd}
+h1{font-size:22px;color:#1756a9;margin:0}
+header p{color:#777;margin:5px 0}
+main{max-width:850px;margin:auto;padding:16px}
+.chapter{background:white;padding:16px;margin:12px 0;
+border:1px solid #e5e5e5;border-radius:10px}
+.chapter h2{font-size:17px;color:#1756a9;margin:0 0 8px}
+button{background:#1756a9;color:white;border:0;
+padding:10px 15px;border-radius:7px;font-size:14px}
+button:active{opacity:.7}
+.viewer{background:white;padding:12px;
+border-radius:10px;margin-top:15px}
+iframe{width:100%;height:65vh;border:1px solid #ddd}
+textarea{width:100%;min-height:110px;padding:12px;
+border:1px solid #ccc;border-radius:8px;font-size:15px}
+.small{color:#777;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>EC Circuit Analysis I</h1>
+<p>Digital Textbook · Offline Reader</p>
+</header>
+
+<main>
+<h2>Contents</h2>
+
+<div class="chapter">
+<h2>Chapter 1</h2>
+<p>Basic Components and Electric Circuits</p>
+<button onclick="openBook(4)">Open Chapter</button>
+</div>
+
+<div class="chapter">
+<h2>Chapter 2</h2>
+<p>Chapter 2</p>
+<button onclick="openBook(39)">Open Chapter</button>
+</div>
+
+<div class="chapter">
+<h2>Chapter 3</h2>
+<p>Chapter 3</p>
+<button onclick="openBook(79)">Open Chapter</button>
+</div>
+
+<div class="chapter">
+<h2>Chapter 4</h2>
+<p>Chapter 4</p>
+<button onclick="openBook(119)">Open Chapter</button>
+</div>
+
+<div class="viewer" id="reader">
+<h2>Book Reader</h2>
+<p class="small">Chapter တစ်ခုကို ရွေးချယ်ပါ။</p>
+<iframe id="pdf" title="Circuit Analysis PDF"
+src="assets/circuit-analysis-I.pdf#page=1"></iframe>
+</div>
+
+<div class="chapter">
+<h2>My Notes</h2>
+<textarea id="notes"
+placeholder="ကိုယ်ပိုင်မှတ်စုများ ရေးပါ..."></textarea>
+<p><button onclick="saveNotes()">Save Notes</button></p>
+<p class="small" id="status"></p>
+</div>
+</main>
+
+<script>
+const notes = document.getElementById("notes");
+const statusText = document.getElementById("status");
+
+notes.value = localStorage.getItem("ec_notes") || "";
+
+function openBook(page){
+ document.getElementById("pdf").src =
+ "assets/circuit-analysis-I.pdf#page=" + page;
+ document.getElementById("reader").scrollIntoView();
+}
+
+function saveNotes(){
+ localStorage.setItem("ec_notes", notes.value);
+ statusText.textContent = "Notes saved successfully.";
+}
+</script>
+</body>
+</html>
